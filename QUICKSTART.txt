@@ -1,0 +1,303 @@
+🎉 ADHD BUDDY V6 - QUICK START GUIDE
+====================================
+
+⏱️  TOTAL SETUP TIME: 5 MINUTES!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📦 STEP 1: OPEN THE APP (30 seconds)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Double-click: adhd_buddy_v6_complete.html
+2. Browser opens with ADHD Buddy
+3. Click "Allow" for notifications
+
+✅ DONE! The app is now running.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤖 STEP 2: CONNECT TELEGRAM (2 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+You already have your Bot Token and Chat ID!
+
+1. Look at the RIGHT PANEL (Settings)
+2. Find "💬 Telegram Integration" section
+3. Paste your Bot Token: ________________
+4. Paste your Chat ID: ________________
+5. Click "Connect Telegram"
+6. Click "Send Test Message"
+7. Check Telegram - you should see a message! 🎉
+
+✅ Phone notifications working!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 STEP 3: TRY THE FEATURES (2 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+**Add a Task:**
+• Type in chat: "Add buy groceries"
+• Press Enter
+• See it appear in dashboard!
+
+**Try Pomodoro:**
+• Click the 🍅 button next to a task
+• Watch 25-minute timer start
+• Focus!
+
+**Check a Habit:**
+• Look at BOTTOM PANEL
+• Click any habit to check it off
+• See your streak! 🔥
+
+✅ All features working!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 YOU'RE READY!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WHAT YOU CAN DO NOW:
+────────────────────────────────────────────────────────
+
+💬 CHAT (LEFT PANEL):
+   • "Add [task]" - Create tasks
+   • "List tasks" - See what's pending
+   • "Done 1" - Mark first task complete
+   • "Show habits" - Habit status
+   • "Help" - All commands
+
+📊 DASHBOARD (MIDDLE PANEL):
+   • See your stats in real-time
+   • Click 🍅 next to tasks for Pomodoro
+   • Track completion rate
+   • Monitor streak 🔥
+
+💪 HABITS (BOTTOM PANEL):
+   • Click habits to check off
+   • Build daily streaks
+   • See progress
+   • Add custom habits
+
+⚙️ SETTINGS (RIGHT PANEL):
+   • Telegram connection
+   • Pomodoro duration
+   • Notification times
+   • Email reports
+   • Export data
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎨 INTERFACE LAYOUT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌─────────────┬──────────────┬─────────────┐
+│   CHAT      │  DASHBOARD   │  SETTINGS   │
+│   (Talk)    │  (Stats)     │  (Config)   │
+│             │              │             │
+│  💬 Type    │  📊 Tasks    │  🤖 Telegram│
+│  🎤 Voice   │  🍅 Pomodoro │  🔔 Alerts  │
+│             │  📋 Active   │  📧 Email   │
+│             ├──────────────┤             │
+│             │  💪 HABITS   │             │
+└─────────────┴──────────────┴─────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 EXAMPLE COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✦ "Add call dentist tomorrow"
+✦ "List my tasks"
+✦ "Done 1" (completes first task)
+✦ "Start pomodoro"
+✦ "Show habits"
+✦ "Break down task 2"
+✦ "Help"
+
+OR just click 🎤 and speak naturally!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🍅 POMODORO QUICK GUIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Click 🍅 next to any task (or click Start in dashboard)
+2. Timer starts: 25:00 countdown
+3. Focus on your task!
+4. Notification when done → Take 5-min break
+5. Repeat!
+
+💡 Change duration in Settings if 25 min is too long!
+   • 15 min (Micro)
+   • 20 min (Short)
+   • 25 min (Standard) ← Default
+   • 40 min (Extended)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💪 HABITS QUICK GUIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEFAULT HABITS:
+• Morning routine
+• Complete 4 Pomodoros (auto-tracks! 🍅)
+• Drink 8 glasses water
+• Exercise 30 min
+• Plan tomorrow
+
+HOW TO USE:
+1. Click habit to check off
+2. See streak number 🔥
+3. Uncheck if you made a mistake
+4. Add custom habits with + Add button
+
+💡 "Complete 4 Pomodoros" updates automatically
+   as you finish Pomodoro sessions!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📱 WHAT TELEGRAM SENDS YOU
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Once connected, you'll receive:
+
+✅ "New task added: [task name]"
+✅ "Task completed: [task name] 🎉"
+✅ "Pomodoro session started!"
+✅ "Pomodoro completed! Great job!"
+✅ "Habit completed: [habit] (X day streak!)"
+✅ "Good morning! You have X tasks today" (9 AM)
+✅ "Evening check-in - X tasks remaining" (6 PM)
+
+💡 Change reminder times in Settings!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️ CUSTOMIZATION OPTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SETTINGS PANEL (RIGHT):
+
+🔔 Notifications:
+   • Toggle on/off
+   • Morning reminder time
+   • Evening reminder time
+
+💬 Telegram:
+   • Bot Token
+   • Chat ID
+   • Test messages
+
+🍅 Pomodoro:
+   • Focus duration
+   • Break duration
+   • Sound on/off
+
+🤖 Task Breakdown:
+   • Auto-breakdown toggle
+   • Word threshold
+
+📧 Email Reports:
+   • Your email
+   • Weekly reports toggle
+   • Generate now button
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎓 PRO TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 Use voice input (🎤) when typing feels hard
+💡 Start with 15-min Pomodoros if 25 is overwhelming
+💡 Check off ONE habit today to start a streak
+💡 Dashboard updates in real-time - watch your progress!
+💡 Telegram keeps you accountable even away from computer
+💡 "Complete 4 Pomodoros" habit = built-in daily goal
+💡 Export data weekly as backup (Settings → Export)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚨 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ Telegram test message not received?
+   ✓ Check Bot Token is correct
+   ✓ Check Chat ID is correct
+   ✓ Make sure you clicked START in your bot chat
+   ✓ Click "Connect Telegram" first!
+
+❌ Notifications not showing?
+   ✓ Click "Allow" when browser asks
+   ✓ Check browser notification settings
+   ✓ Try "Test Notification" button
+
+❌ Pomodoro timer not starting?
+   ✓ Click "Start" button in dashboard
+   ✓ Refresh page if stuck
+   ✓ Check if browser tab is active
+
+❌ Habits not saving?
+   ✓ Refresh page
+   ✓ Check browser allows localStorage
+   ✓ Don't use incognito/private mode
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 WHAT GETS TRACKED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TASKS:
+• Total created
+• Total completed
+• Today's progress %
+• Completion rate
+
+POMODOROS:
+• Sessions today
+• Total sessions
+• Tasks worked on
+• Focus time
+
+HABITS:
+• Daily completion
+• Active streaks 🔥
+• Longest streaks
+• Weekly patterns
+
+ALL DATA:
+• Stored locally in browser
+• Never sent anywhere (except Telegram if you configure it)
+• Export anytime
+• You own it! 🔒
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 NEED MORE HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Check the documentation files you downloaded:
+• TELEGRAM_SETUP_COMPLETE.md - Telegram help
+• EMAIL_REPORTS_SETUP.md - Email setup
+• POMODORO_HABITS_GUIDE.md - Pomodoro & habits
+• V6_COMPLETE_SUMMARY.md - Full overview
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❤️  REMEMBER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Progress over perfection.
+One Pomodoro at a time.
+One habit at a time.
+One day at a time.
+
+You've got this! 💪
+
+Your ADHD Buddy believes in you! 🧠✨
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 NOW GO BUILD YOUR STREAK! 🔥
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

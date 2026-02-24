@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADHD Buddy v6 - Complete Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 350px 1fr 320px;
+            grid-template-rows: 1fr auto;
+            height: 100vh;
+            gap: 0;
+        }
+        
+        /* Chat Panel */
+        .chat-panel {
+            background: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            grid-row: 1 / 3;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .chat-header h2 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .chat-header .status {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message.user {
+            text-align: right;
+        }
+        
+        .message-bubble {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        
+        .message.bot .message-bubble {
+            background: white;
+            text-align: left;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .message.user .message-bubble {
+            background: #667eea;
+            color: white;
+        }
+        
+        .chat-input-container {
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        #chatInput {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #chatInput:focus {
+            border-color: #667eea;
+        }
+        
+        .voice-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: #667eea;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .voice-btn:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+        
+        .voice-btn.listening {
+            background: #ff4757;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Dashboard Panel */
+        .dashboard-panel {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            overflow-y: auto;
+            grid-row: 1;
+        }
+        
+        .dashboard-header {
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-header h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .stat-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+        
+        .chart-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .progress-bar {
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        /* Pomodoro Timer */
+        .pomodoro-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .pomodoro-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .pomodoro-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        .pomodoro-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-start {
+            background: #2ed573;
+            color: white;
+        }
+        
+        .btn-pause {
+            background: #ffa502;
+            color: white;
+        }
+        
+        .btn-stop {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .pomodoro-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .pomodoro-stats {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        /* Habit Tracker at Bottom */
+        .habit-panel {
+            background: rgba(255,255,255,0.95);
+            padding: 15px 20px;
+            border-top: 2px solid rgba(102, 126, 234, 0.3);
+            grid-column: 2;
+            grid-row: 2;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .habit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .habit-header h3 {
+            font-size: 16px;
+            color: #333;
+        }
+        
+        .add-habit-btn {
+            padding: 6px 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .add-habit-btn:hover {
+            background: #5568d3;
+        }
+        
+        .habits-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .habit-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1 1 calc(50% - 5px);
+            min-width: 200px;
+        }
+        
+        .habit-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        
+        .habit-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #667eea;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .habit-item.completed .habit-checkbox {
+            background: #2ed573;
+            border-color: #2ed573;
+        }
+        
+        .habit-checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .habit-item.completed .habit-checkbox::after {
+            display: block;
+        }
+        
+        .habit-item.completed {
+            opacity: 0.7;
+        }
+        
+        .habit-text {
+            flex: 1;
+            font-size: 13px;
+            color: #333;
+        }
+        
+        .habit-streak {
+            font-size: 12px;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        
+        /* Settings Panel */
+        .settings-panel {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            overflow-y: auto;
+            grid-row: 1 / 3;
+        }
+        
+        .settings-section {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .settings-section h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .setting-item {
+            margin-bottom: 12px;
+        }
+        
+        .setting-item label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .setting-item input,
+        .setting-item select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #667eea;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #2ed573;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ccc;
+        }
+        
+        .status-indicator.connected {
+            background: #2ed573;
+            animation: blink 2s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        .status-text {
+            font-size: 11px;
+            color: #666;
+        }
+        
+        /* Task List */
+        .task-list-compact {
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        
+        .task-item-compact {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .task-item-compact.done {
+            opacity: 0.6;
+            border-left-color: #2ed573;
+        }
+        
+        .task-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+            flex: 1;
+        }
+        
+        .task-meta {
+            font-size: 11px;
+            color: #666;
+        }
+        
+        .task-pomodoro-btn {
+            padding: 4px 8px;
+            background: #ffa502;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        .task-pomodoro-btn:hover {
+            background: #ff8c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Chat Panel -->
+        <div class="chat-panel">
+            <div class="chat-header">
+                <h2>🧠 ADHD Buddy v6</h2>
+                <div class="status">Your complete productivity companion</div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages"></div>
+            
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <input type="text" id="chatInput" placeholder="Type or speak your task..." />
+                    <button class="voice-btn" id="voiceBtn" title="Click to speak">🎤</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Panel -->
+        <div class="dashboard-panel">
+            <div class="dashboard-header">
+                <h2>📊 Your Progress</h2>
+            </div>
+            
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalTasks">0</div>
+                    <div class="stat-label">Total Tasks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="completedTasks">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="streakDays">0</div>
+                    <div class="stat-label">Day Streak 🔥</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="pomodoroCount">0</div>
+                    <div class="stat-label">🍅 Today</div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">Today's Progress</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="todayProgress">0%</div>
+                </div>
+            </div>
+            
+            <!-- Pomodoro Timer -->
+            <div class="pomodoro-container">
+                <div class="chart-title">🍅 Pomodoro Timer</div>
+                <div class="pomodoro-display" id="pomodoroDisplay">25:00</div>
+                <div id="pomodoroTaskName" style="font-size: 12px; color: #666; margin-bottom: 10px;"></div>
+                <div class="pomodoro-controls">
+                    <button class="pomodoro-btn btn-start" onclick="startPomodoro()">Start</button>
+                    <button class="pomodoro-btn btn-pause" onclick="pausePomodoro()">Pause</button>
+                    <button class="pomodoro-btn btn-stop" onclick="stopPomodoro()">Stop</button>
+                </div>
+                <div class="pomodoro-stats" id="pomodoroStats">
+                    Ready to focus! Click Start when you're ready.
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">📋 Active Tasks</div>
+                <div class="task-list-compact" id="taskListDashboard"></div>
+            </div>
+        </div>
+        
+        <!-- Habit Tracker Panel (Bottom) -->
+        <div class="habit-panel">
+            <div class="habit-header">
+                <h3>💪 Today's Habits</h3>
+                <button class="add-habit-btn" onclick="showAddHabitDialog()">+ Add</button>
+            </div>
+            <div class="habits-list" id="habitsList"></div>
+        </div>
+        
+        <!-- Settings Panel -->
+        <div class="settings-panel">
+            <div class="settings-section">
+                <h3>🔔 Notifications</h3>
+                <div class="setting-item">
+                    <label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="enableNotifications" checked>
+                            <span class="slider"></span>
+                        </div>
+                        Browser Notifications
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>Morning Reminder</label>
+                    <input type="time" id="morningTime" value="09:00">
+                </div>
+                <div class="setting-item">
+                    <label>Evening Reminder</label>
+                    <input type="time" id="eveningTime" value="18:00">
+                </div>
+                <button class="btn btn-primary" onclick="testNotification()">Test Notification</button>
+            </div>
+            
+            <div class="settings-section">
+                <h3>💬 Telegram Integration</h3>
+                <div class="setting-item">
+                    <label>Bot Token</label>
+                    <input type="text" id="telegramToken" placeholder="1234567890:ABCdef...">
+                </div>
+                <div class="setting-item">
+                    <label>Chat ID</label>
+                    <input type="text" id="telegramChatId" placeholder="123456789">
+                </div>
+                <button class="btn btn-success" onclick="connectTelegram()">Connect Telegram</button>
+                <button class="btn btn-primary" onclick="testTelegramMessage()">Send Test Message</button>
+                <div class="connection-status">
+                    <div class="status-indicator" id="telegramStatus"></div>
+                    <div class="status-text" id="telegramStatusText">Not connected</div>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h3>🍅 Pomodoro Settings</h3>
+                <div class="setting-item">
+                    <label>Focus Duration (minutes)</label>
+                    <select id="pomodoroFocusDuration">
+                        <option value="15">15 min (Micro)</option>
+                        <option value="20">20 min (Short)</option>
+                        <option value="25" selected>25 min (Standard)</option>
+                        <option value="40">40 min (Extended)</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Break Duration (minutes)</label>
+                    <select id="pomodoroBreakDuration">
+                        <option value="3">3 min</option>
+                        <option value="5" selected>5 min</option>
+                        <option value="8">8 min</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="pomodoroSound" checked>
+                            <span class="slider"></span>
+                        </div>
+                        Sound Notifications
+                    </label>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h3>🤖 Task Breakdown</h3>
+                <div class="setting-item">
+                    <label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="autoBreakdown" checked>
+                            <span class="slider"></span>
+                        </div>
+                        Auto-break large tasks
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>Breakdown Threshold (words)</label>
+                    <input type="number" id="breakdownThreshold" value="5" min="3" max="15">
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h3>📧 Email Reports</h3>
+                <div class="setting-item">
+                    <label>Your Email</label>
+                    <input type="email" id="userEmail" placeholder="your@email.com">
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="weeklyReports">
+                            <span class="slider"></span>
+                        </div>
+                        Weekly Email Reports
+                    </label>
+                </div>
+                <button class="btn btn-primary" onclick="generateEmailReport()">Generate Report Now</button>
+            </div>
+            
+            <div class="settings-section">
+                <h3>⚙️ Data</h3>
+                <button class="btn btn-primary" onclick="exportData()">Export Tasks</button>
+                <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Core State Management
+        let tasks = [];
+        let habits = [];
+        let stats = {
+            streak: 0,
+            lastCompletionDate: null,
+            totalCompleted: 0,
+            weeklyActivity: [0, 0, 0, 0, 0, 0, 0],
+            pomodorosToday: 0,
+            totalPomodoros: 0
+        };
+        
+        // Pomodoro State
+        let pomodoroState = {
+            isRunning: false,
+            isPaused: false,
+            timeRemaining: 25 * 60, // seconds
+            focusDuration: 25 * 60,
+            breakDuration: 5 * 60,
+            currentTask: null,
+            interval: null,
+            sessionType: 'focus' // 'focus' or 'break'
+        };
+        
+        let isListening = false;
+        let recognition = null;
+
+        // Initialize on load
+        window.onload = function() {
+            loadData();
+            initSpeechRecognition();
+            requestNotificationPermission();
+            updateDashboard();
+            updateHabitsList();
+            setupEventListeners();
+            addBotMessage("Hey there! 👋 I'm your ADHD Buddy v6. I can help with tasks, Pomodoro sessions, and habit tracking. What would you like to work on?");
+            
+            // Start daily check interval
+            setInterval(checkDailyReminders, 60000);
+        };
+
+        // Load data from localStorage
+        function loadData() {
+            const savedTasks = localStorage.getItem('adhd_tasks');
+            const savedStats = localStorage.getItem('adhd_stats');
+            const savedHabits = localStorage.getItem('adhd_habits');
+            
+            if (savedTasks) tasks = JSON.parse(savedTasks);
+            if (savedStats) stats = JSON.parse(savedStats);
+            if (savedHabits) habits = JSON.parse(savedHabits);
+            else {
+                // Initialize with default habits
+                habits = [
+                    { id: generateId(), name: 'Morning routine', streak: 0, completed: false, category: 'health' },
+                    { id: generateId(), name: 'Complete 4 Pomodoros', streak: 0, completed: false, category: 'productivity', type: 'counter', target: 4, current: 0 },
+                    { id: generateId(), name: 'Drink 8 glasses water', streak: 0, completed: false, category: 'health', type: 'counter', target: 8, current: 0 },
+                    { id: generateId(), name: 'Exercise 30 min', streak: 0, completed: false, category: 'health' },
+                    { id: generateId(), name: 'Plan tomorrow', streak: 0, completed: false, category: 'productivity' }
+                ];
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('adhd_tasks', JSON.stringify(tasks));
+            localStorage.setItem('adhd_stats', JSON.stringify(stats));
+            localStorage.setItem('adhd_habits', JSON.stringify(habits));
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            const chatInput = document.getElementById('chatInput');
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            document.getElementById('voiceBtn').addEventListener('click', toggleVoice);
+            
+            // Load Telegram settings
+            const savedToken = localStorage.getItem('telegram_token');
+            const savedChatId = localStorage.getItem('telegram_chat_id');
+            if (savedToken) document.getElementById('telegramToken').value = savedToken;
+            if (savedChatId) document.getElementById('telegramChatId').value = savedChatId;
+            
+            if (savedToken && savedChatId) {
+                document.getElementById('telegramStatus').classList.add('connected');
+                document.getElementById('telegramStatusText').textContent = 'Connected';
+            }
+        }
+
+        // Speech Recognition
+        function initSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('chatInput').value = transcript;
+                    sendMessage();
+                };
+                
+                recognition.onend = function() {
+                    isListening = false;
+                    document.getElementById('voiceBtn').classList.remove('listening');
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    isListening = false;
+                    document.getElementById('voiceBtn').classList.remove('listening');
+                };
+            }
+        }
+
+        function toggleVoice() {
+            if (!recognition) {
+                addBotMessage("Voice recognition not supported in your browser. Try Chrome or Edge!");
+                return;
+            }
+            
+            if (isListening) {
+                recognition.stop();
+                isListening = false;
+                document.getElementById('voiceBtn').classList.remove('listening');
+            } else {
+                recognition.start();
+                isListening = true;
+                document.getElementById('voiceBtn').classList.add('listening');
+                addBotMessage("🎤 I'm listening... speak now!");
+            }
+        }
+
+        // Send message handler
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            addUserMessage(message);
+            input.value = '';
+            
+            processMessage(message);
+        }
+
+        // Message processing with NLP
+        function processMessage(message) {
+            const lowerMsg = message.toLowerCase();
+            
+            if (lowerMsg.includes('help') || lowerMsg.includes('what can you do')) {
+                showHelp();
+                return;
+            }
+            
+            if (lowerMsg.includes('list') || lowerMsg.includes('show') && lowerMsg.includes('task')) {
+                listTasks();
+                return;
+            }
+            
+            if (lowerMsg.includes('done') || lowerMsg.includes('complete') || lowerMsg.includes('finished')) {
+                markTaskDone(message);
+                return;
+            }
+            
+            if (lowerMsg.includes('delete') || lowerMsg.includes('remove') || lowerMsg.includes('cancel')) {
+                deleteTask(message);
+                return;
+            }
+            
+            if (lowerMsg.includes('break') && lowerMsg.includes('down')) {
+                breakDownTask(message);
+                return;
+            }
+            
+            if (lowerMsg.includes('pomodoro') || lowerMsg.includes('focus') || lowerMsg.includes('timer')) {
+                if (tasks.length > 0) {
+                    startPomodoroForTask(tasks.find(t => t.status === 'todo'));
+                } else {
+                    addBotMessage("Add a task first, then I'll help you focus on it with a Pomodoro session!");
+                }
+                return;
+            }
+            
+            if (lowerMsg.includes('habit') || lowerMsg.includes('streak')) {
+                showHabitStatus();
+                return;
+            }
+            
+            // Add task (default)
+            addTask(message);
+        }
+
+        // Add task
+        function addTask(taskText) {
+            const cleanText = taskText.replace(/^(add|create|remind me to|i need to|todo)/i, '').trim();
+            
+            if (!cleanText) {
+                addBotMessage("Hmm, I didn't catch what task you want to add. Can you tell me again?");
+                return;
+            }
+            
+            const task = {
+                id: generateId(),
+                text: cleanText,
+                created: new Date().toISOString(),
+                status: 'todo',
+                priority: 'medium',
+                subtasks: [],
+                pomodorosSpent: 0
+            };
+            
+            const autoBreakdown = document.getElementById('autoBreakdown').checked;
+            const threshold = parseInt(document.getElementById('breakdownThreshold').value);
+            const wordCount = cleanText.split(' ').length;
+            
+            if (autoBreakdown && wordCount >= threshold) {
+                task.subtasks = generateSubtasks(cleanText);
+                addBotMessage(`✅ Got it! I added "${cleanText}" and broke it into ${task.subtasks.length} smaller steps:`);
+                task.subtasks.forEach((sub, i) => {
+                    addBotMessage(`   ${i + 1}. ${sub}`);
+                });
+            } else {
+                addBotMessage(`✅ Perfect! I added "${cleanText}" to your list. You've got this! 💪`);
+            }
+            
+            tasks.push(task);
+            saveData();
+            updateDashboard();
+            
+            sendTelegramNotification(`✅ New task added: ${cleanText}`);
+        }
+
+        // Generate subtasks
+        function generateSubtasks(taskText) {
+            const subtasks = [];
+            
+            if (taskText.toLowerCase().includes('project') || taskText.toLowerCase().includes('report')) {
+                subtasks.push(`Research and gather information for ${taskText}`);
+                subtasks.push(`Create outline or plan`);
+                subtasks.push(`Work on first draft`);
+                subtasks.push(`Review and finalize`);
+            } else if (taskText.toLowerCase().includes('clean') || taskText.toLowerCase().includes('organize')) {
+                subtasks.push(`Set timer for 15 minutes`);
+                subtasks.push(`Start with most visible area`);
+                subtasks.push(`Sort items into keep/donate/trash`);
+                subtasks.push(`Put everything in its place`);
+            } else {
+                subtasks.push(`Prepare materials/info needed`);
+                subtasks.push(`Start with first small step`);
+                subtasks.push(`Take a short break if needed`);
+                subtasks.push(`Complete and celebrate! 🎉`);
+            }
+            
+            return subtasks;
+        }
+
+        // List tasks
+        function listTasks() {
+            if (tasks.length === 0) {
+                addBotMessage("Your task list is empty! 🎉 Want to add something?");
+                return;
+            }
+            
+            const todoTasks = tasks.filter(t => t.status === 'todo');
+            const doneTasks = tasks.filter(t => t.status === 'done');
+            
+            addBotMessage(`📋 Here's what you're working on:\n\n**To Do (${todoTasks.length}):**`);
+            todoTasks.forEach((task, i) => {
+                let msg = `${i + 1}. ${task.text}`;
+                if (task.pomodorosSpent > 0) {
+                    msg += ` (${task.pomodorosSpent}🍅)`;
+                }
+                if (task.subtasks && task.subtasks.length > 0) {
+                    msg += ` [${task.subtasks.length} steps]`;
+                }
+                addBotMessage(msg);
+            });
+            
+            if (doneTasks.length > 0) {
+                addBotMessage(`\n✅ **Completed (${doneTasks.length}):**`);
+                doneTasks.slice(-3).forEach((task, i) => {
+                    addBotMessage(`${i + 1}. ${task.text}`);
+                });
+            }
+        }
+
+        // Mark task as done
+        function markTaskDone(message) {
+            const todoTasks = tasks.filter(t => t.status === 'todo');
+            
+            if (todoTasks.length === 0) {
+                addBotMessage("You don't have any tasks to complete right now! 🎉");
+                return;
+            }
+            
+            const match = message.match(/\d+/);
+            let taskIndex = -1;
+            
+            if (match) {
+                taskIndex = parseInt(match[0]) - 1;
+            } else {
+                const searchText = message.replace(/done|complete|finished/gi, '').trim();
+                taskIndex = todoTasks.findIndex(t => 
+                    t.text.toLowerCase().includes(searchText.toLowerCase())
+                );
+            }
+            
+            if (taskIndex >= 0 && taskIndex < todoTasks.length) {
+                const task = todoTasks[taskIndex];
+                task.status = 'done';
+                task.completedAt = new Date().toISOString();
+                
+                stats.totalCompleted++;
+                updateStreak();
+                updateWeeklyActivity();
+                
+                saveData();
+                updateDashboard();
+                
+                const celebrations = [
+                    "🎉 Awesome! You crushed it!",
+                    "💪 Look at you go! That's amazing!",
+                    "🌟 You're on fire! Keep it up!",
+                    "🚀 Incredible work! You're unstoppable!",
+                    "✨ Yes! Another one bites the dust!"
+                ];
+                
+                const celebration = celebrations[Math.floor(Math.random() * celebrations.length)];
+                addBotMessage(`${celebration}\n\n"${task.text}" is now complete!`);
+                
+                sendTelegramNotification(`🎉 Task completed: ${task.text}`);
+            } else {
+                addBotMessage("Hmm, I couldn't find that task. Try 'list' to see your tasks, then say 'done 1' for the first task.");
+            }
+        }
+
+        // Delete task
+        function deleteTask(message) {
+            const match = message.match(/\d+/);
+            if (match) {
+                const taskIndex = parseInt(match[0]) - 1;
+                if (taskIndex >= 0 && taskIndex < tasks.length) {
+                    const deletedTask = tasks.splice(taskIndex, 1)[0];
+                    saveData();
+                    updateDashboard();
+                    addBotMessage(`🗑️ Removed "${deletedTask.text}" from your list.`);
+                }
+            } else {
+                addBotMessage("Which task number do you want to delete? Type 'list' to see task numbers.");
+            }
+        }
+
+        // Break down existing task
+        function breakDownTask(message) {
+            const match = message.match(/\d+/);
+            if (match) {
+                const taskIndex = parseInt(match[0]) - 1;
+                if (taskIndex >= 0 && taskIndex < tasks.length) {
+                    const task = tasks[taskIndex];
+                    if (!task.subtasks || task.subtasks.length === 0) {
+                        task.subtasks = generateSubtasks(task.text);
+                        saveData();
+                        addBotMessage(`🔨 I broke down "${task.text}" into smaller steps:`);
+                        task.subtasks.forEach((sub, i) => {
+                            addBotMessage(`   ${i + 1}. ${sub}`);
+                        });
+                    } else {
+                        addBotMessage(`This task already has ${task.subtasks.length} steps!`);
+                    }
+                }
+            } else {
+                addBotMessage("Which task do you want me to break down? Say 'break down task 1' for example.");
+            }
+        }
+
+        // Show help
+        function showHelp() {
+            addBotMessage(`🧠 **Here's what I can do:**
+            
+**Task Management:**
+• "Add buy groceries tomorrow"
+• "List my tasks" or "Show tasks"
+• "Done 1" or "Complete first task"
+• "Delete task 2"
+• "Break down task 1"
+
+**Pomodoro:**
+• "Start pomodoro" - Focus session
+• Click 🍅 button next to any task
+
+**Habits:**
+• Check off habits in bottom panel
+• "Show habits" - See habit status
+
+**Voice Commands:**
+• Click 🎤 and speak naturally
+
+Just talk to me like a friend! 😊`);
+        }
+
+        // Show habit status
+        function showHabitStatus() {
+            const completedToday = habits.filter(h => h.completed).length;
+            const totalHabits = habits.length;
+            const activeStreaks = habits.filter(h => h.streak > 0);
+            
+            let msg = `💪 **Habit Status:**\n\n`;
+            msg += `Today: ${completedToday}/${totalHabits} complete\n\n`;
+            
+            if (activeStreaks.length > 0) {
+                msg += `🔥 **Active Streaks:**\n`;
+                activeStreaks.forEach(h => {
+                    msg += `• ${h.name}: ${h.streak} days\n`;
+                });
+            } else {
+                msg += `Start your first streak today! Check off habits in the bottom panel. 🎯`;
+            }
+            
+            addBotMessage(msg);
+        }
+
+        // Pomodoro Functions
+        function startPomodoro() {
+            if (pomodoroState.isRunning && !pomodoroState.isPaused) {
+                addBotMessage("Pomodoro is already running! Stay focused! 💪");
+                return;
+            }
+            
+            if (pomodoroState.isPaused) {
+                pomodoroState.isPaused = false;
+                addBotMessage("⏯️ Pomodoro resumed! Let's get back to work!");
+            } else {
+                const focusDuration = parseInt(document.getElementById('pomodoroFocusDuration').value);
+                pomodoroState.focusDuration = focusDuration * 60;
+                pomodoroState.timeRemaining = pomodoroState.focusDuration;
+                pomodoroState.sessionType = 'focus';
+                
+                const todoTasks = tasks.filter(t => t.status === 'todo');
+                if (todoTasks.length > 0) {
+                    pomodoroState.currentTask = todoTasks[0];
+                }
+                
+                addBotMessage(`🍅 Pomodoro started! Focus for ${focusDuration} minutes. You got this! 💪`);
+                sendTelegramNotification(`🍅 Pomodoro session started - ${focusDuration} minutes of focus time!`);
+            }
+            
+            pomodoroState.isRunning = true;
+            startPomodoroTimer();
+        }
+
+        function pausePomodoro() {
+            if (!pomodoroState.isRunning) {
+                addBotMessage("No Pomodoro running to pause.");
+                return;
+            }
+            
+            pomodoroState.isPaused = true;
+            clearInterval(pomodoroState.interval);
+            addBotMessage("⏸️ Pomodoro paused. Take a breath, then resume when ready!");
+        }
+
+        function stopPomodoro() {
+            if (!pomodoroState.isRunning) {
+                addBotMessage("No Pomodoro running to stop.");
+                return;
+            }
+            
+            clearInterval(pomodoroState.interval);
+            pomodoroState.isRunning = false;
+            pomodoroState.isPaused = false;
+            
+            const focusDuration = parseInt(document.getElementById('pomodoroFocusDuration').value);
+            pomodoroState.timeRemaining = focusDuration * 60;
+            
+            updatePomodoroDisplay();
+            addBotMessage("🛑 Pomodoro stopped. No worries! Start again when you're ready.");
+        }
+
+        function startPomodoroTimer() {
+            clearInterval(pomodoroState.interval);
+            
+            pomodoroState.interval = setInterval(() => {
+                if (pomodoroState.isPaused) return;
+                
+                pomodoroState.timeRemaining--;
+                updatePomodoroDisplay();
+                
+                if (pomodoroState.timeRemaining <= 0) {
+                    clearInterval(pomodoroState.interval);
+                    handlePomodoroComplete();
+                }
+            }, 1000);
+        }
+
+        function handlePomodoroComplete() {
+            if (pomodoroState.sessionType === 'focus') {
+                // Focus session completed
+                stats.pomodorosToday++;
+                stats.totalPomodoros++;
+                
+                if (pomodoroState.currentTask) {
+                    pomodoroState.currentTask.pomodorosSpent++;
+                }
+                
+                // Update "Complete 4 Pomodoros" habit
+                const pomodoroHabit = habits.find(h => h.name.includes('Pomodoro'));
+                if (pomodoroHabit && pomodoroHabit.type === 'counter') {
+                    pomodoroHabit.current = stats.pomodorosToday;
+                    if (pomodoroHabit.current >= pomodoroHabit.target) {
+                        pomodoroHabit.completed = true;
+                    }
+                }
+                
+                saveData();
+                updateDashboard();
+                updateHabitsList();
+                
+                showNotification('🎉 Pomodoro Complete!', 'Great focus! Take a 5-minute break.');
+                addBotMessage("🎉 Pomodoro complete! Amazing focus! Take a 5-minute break. 🧘");
+                sendTelegramNotification("🎉 Pomodoro completed! Great job! Take a break.");
+                
+                // Start break timer
+                const breakDuration = parseInt(document.getElementById('pomodoroBreakDuration').value);
+                pomodoroState.sessionType = 'break';
+                pomodoroState.timeRemaining = breakDuration * 60;
+                pomodoroState.isRunning = true;
+                startPomodoroTimer();
+                
+            } else {
+                // Break completed
+                showNotification('⏰ Break Over!', 'Ready for another Pomodoro? 💪');
+                addBotMessage("⏰ Break over! Ready for another Pomodoro? Click Start when you're ready!");
+                
+                pomodoroState.isRunning = false;
+                const focusDuration = parseInt(document.getElementById('pomodoroFocusDuration').value);
+                pomodoroState.timeRemaining = focusDuration * 60;
+                pomodoroState.sessionType = 'focus';
+                updatePomodoroDisplay();
+            }
+        }
+
+        function updatePomodoroDisplay() {
+            const minutes = Math.floor(pomodoroState.timeRemaining / 60);
+            const seconds = pomodoroState.timeRemaining % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            document.getElementById('pomodoroDisplay').textContent = display;
+            
+            let statusText = '';
+            if (pomodoroState.sessionType === 'focus') {
+                statusText = pomodoroState.isRunning ? '🍅 Focus time!' : 'Ready to focus';
+                if (pomodoroState.currentTask) {
+                    document.getElementById('pomodoroTaskName').textContent = `Working on: ${pomodoroState.currentTask.text}`;
+                }
+            } else {
+                statusText = '🧘 Break time - relax!';
+                document.getElementById('pomodoroTaskName').textContent = '';
+            }
+            
+            document.getElementById('pomodoroStats').textContent = statusText + ` | Today: ${stats.pomodorosToday}🍅`;
+        }
+
+        function startPomodoroForTask(task) {
+            if (!task) return;
+            
+            pomodoroState.currentTask = task;
+            startPomodoro();
+        }
+
+        // Update statistics
+        function updateStreak() {
+            const today = new Date().toDateString();
+            const lastDate = stats.lastCompletionDate ? new Date(stats.lastCompletionDate).toDateString() : null;
+            
+            if (lastDate === today) {
+                return;
+            } else if (lastDate === new Date(Date.now() - 86400000).toDateString()) {
+                stats.streak++;
+            } else if (!lastDate) {
+                stats.streak = 1;
+            } else {
+                stats.streak = 1;
+            }
+            
+            stats.lastCompletionDate = new Date().toISOString();
+        }
+
+        function updateWeeklyActivity() {
+            const today = new Date().getDay();
+            stats.weeklyActivity[today]++;
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            const totalTasks = tasks.length;
+            const completedTasks = tasks.filter(t => t.status === 'done').length;
+            const todayTasks = tasks.filter(t => {
+                const taskDate = new Date(t.created).toDateString();
+                return taskDate === new Date().toDateString();
+            });
+            const todayCompleted = todayTasks.filter(t => t.status === 'done').length;
+            
+            document.getElementById('totalTasks').textContent = totalTasks;
+            document.getElementById('completedTasks').textContent = stats.totalCompleted;
+            document.getElementById('streakDays').textContent = stats.streak;
+            document.getElementById('pomodoroCount').textContent = stats.pomodorosToday;
+            
+            const todayProgress = todayTasks.length > 0 ? Math.round((todayCompleted / todayTasks.length) * 100) : 0;
+            const progressFill = document.getElementById('todayProgress');
+            progressFill.style.width = todayProgress + '%';
+            progressFill.textContent = todayProgress + '%';
+            
+            updateTaskListDashboard();
+            updatePomodoroDisplay();
+            
+            saveData();
+        }
+
+        function updateTaskListDashboard() {
+            const container = document.getElementById('taskListDashboard');
+            container.innerHTML = '';
+            
+            const activeTasks = tasks.filter(t => t.status === 'todo').slice(0, 5);
+            
+            if (activeTasks.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:20px; color:#666;">No active tasks! 🎉</div>';
+                return;
+            }
+            
+            activeTasks.forEach(task => {
+                const div = document.createElement('div');
+                div.className = 'task-item-compact';
+                
+                const content = document.createElement('div');
+                content.style.flex = '1';
+                
+                const taskName = document.createElement('div');
+                taskName.className = 'task-name';
+                taskName.textContent = task.text;
+                
+                const taskMeta = document.createElement('div');
+                taskMeta.className = 'task-meta';
+                taskMeta.textContent = `Created ${new Date(task.created).toLocaleDateString()}`;
+                if (task.subtasks && task.subtasks.length > 0) {
+                    taskMeta.textContent += ` • ${task.subtasks.length} steps`;
+                }
+                if (task.pomodorosSpent > 0) {
+                    taskMeta.textContent += ` • ${task.pomodorosSpent}🍅`;
+                }
+                
+                content.appendChild(taskName);
+                content.appendChild(taskMeta);
+                
+                const pomodoroBtn = document.createElement('button');
+                pomodoroBtn.className = 'task-pomodoro-btn';
+                pomodoroBtn.textContent = '🍅';
+                pomodoroBtn.onclick = () => startPomodoroForTask(task);
+                
+                div.appendChild(content);
+                div.appendChild(pomodoroBtn);
+                container.appendChild(div);
+            });
+        }
+
+        // Habits Functions
+        function updateHabitsList() {
+            const container = document.getElementById('habitsList');
+            container.innerHTML = '';
+            
+            if (habits.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:20px; color:#666; width:100%;">No habits yet! Click + Add to start tracking.</div>';
+                return;
+            }
+            
+            habits.forEach(habit => {
+                const div = document.createElement('div');
+                div.className = 'habit-item';
+                if (habit.completed) div.classList.add('completed');
+                
+                const checkbox = document.createElement('div');
+                checkbox.className = 'habit-checkbox';
+                
+                const text = document.createElement('div');
+                text.className = 'habit-text';
+                
+                if (habit.type === 'counter') {
+                    text.textContent = `${habit.name} (${habit.current || 0}/${habit.target})`;
+                } else {
+                    text.textContent = habit.name;
+                }
+                
+                const streak = document.createElement('div');
+                streak.className = 'habit-streak';
+                if (habit.streak > 0) {
+                    streak.textContent = `${habit.streak}🔥`;
+                }
+                
+                div.appendChild(checkbox);
+                div.appendChild(text);
+                div.appendChild(streak);
+                
+                div.onclick = () => toggleHabit(habit.id);
+                
+                container.appendChild(div);
+            });
+        }
+
+        function toggleHabit(habitId) {
+            const habit = habits.find(h => h.id === habitId);
+            if (!habit) return;
+            
+            if (habit.type === 'counter' && !habit.completed) {
+                // Don't allow manual toggle for counter habits
+                addBotMessage(`"${habit.name}" is tracked automatically. Current: ${habit.current || 0}/${habit.target}`);
+                return;
+            }
+            
+            habit.completed = !habit.completed;
+            
+            if (habit.completed) {
+                habit.streak++;
+                addBotMessage(`✅ "${habit.name}" checked off! ${habit.streak > 0 ? habit.streak + ' day streak! 🔥' : 'Keep it up!'}`);
+                sendTelegramNotification(`✅ Habit completed: ${habit.name} ${habit.streak > 0 ? '(' + habit.streak + ' day streak! 🔥)' : ''}`);
+            } else {
+                addBotMessage(`Unchecked "${habit.name}"`);
+            }
+            
+            saveData();
+            updateHabitsList();
+        }
+
+        function showAddHabitDialog() {
+            const habitName = prompt("Enter habit name (e.g., 'Read 20 pages'):");
+            if (habitName && habitName.trim()) {
+                const newHabit = {
+                    id: generateId(),
+                    name: habitName.trim(),
+                    streak: 0,
+                    completed: false,
+                    category: 'custom'
+                };
+                habits.push(newHabit);
+                saveData();
+                updateHabitsList();
+                addBotMessage(`✅ Added new habit: "${habitName}". Start your streak today!`);
+            }
+        }
+
+        // Telegram Integration
+        function connectTelegram() {
+            const token = document.getElementById('telegramToken').value.trim();
+            const chatId = document.getElementById('telegramChatId').value.trim();
+            
+            if (!token || !chatId) {
+                addBotMessage("⚠️ Please fill in both Bot Token and Chat ID!");
+                return;
+            }
+            
+            localStorage.setItem('telegram_token', token);
+            localStorage.setItem('telegram_chat_id', chatId);
+            
+            document.getElementById('telegramStatus').classList.add('connected');
+            document.getElementById('telegramStatusText').textContent = 'Connected';
+            
+            addBotMessage("✅ Telegram connected! You'll now receive notifications on your phone!");
+        }
+
+        function testTelegramMessage() {
+            sendTelegramNotification("🧠 Test message from ADHD Buddy! Your notifications are working! 🎉");
+            addBotMessage("📱 Test message sent! Check your Telegram app.");
+        }
+
+        function sendTelegramNotification(message) {
+            const token = localStorage.getItem('telegram_token');
+            const chatId = localStorage.getItem('telegram_chat_id');
+            
+            if (!token || !chatId) return;
+            
+            const url = `https://api.telegram.org/bot${token}/sendMessage`;
+            
+            fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: message
+                })
+            }).catch(err => console.log('Telegram send failed:', err));
+        }
+
+        // Notifications
+        function requestNotificationPermission() {
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+        }
+
+        function showNotification(title, message) {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification(title, {
+                    body: message,
+                    icon: '🧠'
+                });
+            }
+        }
+
+        function testNotification() {
+            showNotification('ADHD Buddy', 'Notifications are working! 🎉');
+            addBotMessage("📢 Test notification sent! Check your browser.");
+        }
+
+        function checkDailyReminders() {
+            const now = new Date();
+            const currentTime = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+            const morningTime = document.getElementById('morningTime').value;
+            const eveningTime = document.getElementById('eveningTime').value;
+            
+            const enableNotifications = document.getElementById('enableNotifications').checked;
+            if (!enableNotifications) return;
+            
+            const todoTasks = tasks.filter(t => t.status === 'todo');
+            
+            if (currentTime === morningTime && todoTasks.length > 0) {
+                showNotification('Good morning! ☀️', `You have ${todoTasks.length} tasks to tackle today!`);
+                sendTelegramNotification(`Good morning! ☀️ You have ${todoTasks.length} tasks today. You got this!`);
+            }
+            
+            if (currentTime === eveningTime && todoTasks.length > 0) {
+                showNotification('Evening check-in 🌙', `${todoTasks.length} tasks still pending. Take a moment to review!`);
+                sendTelegramNotification(`Evening check-in 🌙 - ${todoTasks.length} tasks remaining. Remember: progress over perfection!`);
+            }
+        }
+
+        // Email Report Generation
+        function generateEmailReport() {
+            const userEmail = document.getElementById('userEmail').value;
+            if (!userEmail) {
+                addBotMessage("⚠️ Please enter your email address in settings first!");
+                return;
+            }
+            
+            const completedThisWeek = tasks.filter(t => {
+                if (t.status !== 'done' || !t.completedAt) return false;
+                const completedDate = new Date(t.completedAt);
+                const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+                return completedDate >= weekAgo;
+            }).length;
+            
+            const totalThisWeek = tasks.filter(t => {
+                const createdDate = new Date(t.created);
+                const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+                return createdDate >= weekAgo;
+            }).length;
+            
+            const completionRate = totalThisWeek > 0 ? Math.round((completedThisWeek / totalThisWeek) * 100) : 0;
+            const productivityScore = Math.min(100, Math.round(
+                (completionRate * 0.5) + 
+                (Math.min(stats.streak * 2, 20)) + 
+                (Math.min(stats.pomodorosToday * 5, 30))
+            ));
+            
+            const report = `
+📊 ADHD BUDDY - WEEKLY REPORT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 THIS WEEK'S STATS
+✅ Tasks Completed: ${completedThisWeek}
+📝 Tasks Created: ${totalThisWeek}
+📊 Completion Rate: ${completionRate}%
+🔥 Current Streak: ${stats.streak} days
+🍅 Pomodoros This Week: ${stats.totalPomodoros}
+
+🎯 PRODUCTIVITY SCORE: ${productivityScore}/100
+
+💡 Keep up the great work! Every task completed is a win! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Your ADHD Buddy believes in you! 💜
+            `;
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(report).then(() => {
+                addBotMessage("📧 Weekly report copied to clipboard! Paste it into your email to: " + userEmail);
+            });
+        }
+
+        // Data management
+        function exportData() {
+            const data = {
+                tasks: tasks,
+                habits: habits,
+                stats: stats,
+                exported: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'adhd-buddy-backup-' + new Date().toISOString().split('T')[0] + '.json';
+            a.click();
+            
+            addBotMessage("📥 Your data has been exported! Check your downloads.");
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear all data? This cannot be undone!')) {
+                tasks = [];
+                habits = [];
+                stats = {
+                    streak: 0,
+                    lastCompletionDate: null,
+                    totalCompleted: 0,
+                    weeklyActivity: [0, 0, 0, 0, 0, 0, 0],
+                    pomodorosToday: 0,
+                    totalPomodoros: 0
+                };
+                saveData();
+                updateDashboard();
+                updateHabitsList();
+                addBotMessage("🗑️ All data cleared. Fresh start!");
+            }
+        }
+
+        // UI helpers
+        function addBotMessage(text) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot';
+            
+            const bubble = document.createElement('div');
+            bubble.className = 'message-bubble';
+            bubble.innerHTML = text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            
+            messageDiv.appendChild(bubble);
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function addUserMessage(text) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user';
+            
+            const bubble = document.createElement('div');
+            bubble.className = 'message-bubble';
+            bubble.textContent = text;
+            
+            messageDiv.appendChild(bubble);
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Utilities
+        function generateId() {
+            return Math.random().toString(36).substr(2, 9);
+        }
+        
+        // Reset daily counters at midnight
+        setInterval(() => {
+            const now = new Date();
+            if (now.getHours() === 0 && now.getMinutes() === 0) {
+                stats.pomodorosToday = 0;
+                
+                // Reset habit completion for new day
+                habits.forEach(habit => {
+                    if (!habit.completed) {
+                        // Missed habit - could reset streak or use streak protection
+                        // For now, just reset completion status
+                    }
+                    if (habit.type === 'counter') {
+                        habit.current = 0;
+                    }
+                    habit.completed = false;
+                });
+                
+                saveData();
+                updateDashboard();
+                updateHabitsList();
+            }
+        }, 60000); // Check every minute
+    </script>
+</body>
+</html>
